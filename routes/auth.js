@@ -43,10 +43,12 @@ router.get('/me', auth, async (req, res) => {
 
 router.patch('/profile', auth, async (req, res) => {
   try {
-    const { name, phone, location, bio, speciality } = req.body;
+    const { name, phone, location, bio, speciality, coordinates } = req.body;
+    const updateData = { name, phone, location, bio, speciality };
+    if (coordinates) updateData.coordinates = coordinates;
     const user = await User.findByIdAndUpdate(
       req.user.id,
-      { name, phone, location, bio, speciality },
+      updateData,
       { new: true }
     ).select('-password');
     res.json(user);
@@ -56,4 +58,3 @@ router.patch('/profile', auth, async (req, res) => {
 });
 
 module.exports = router;
- 

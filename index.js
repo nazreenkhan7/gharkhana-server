@@ -13,10 +13,12 @@ app.use(express.urlencoded({ limit: '10mb', extended: true }));
 
 app.get('/', (req, res) => res.send('GharKaKhana server is running!'));
 
-app.use('/api/auth',   require('./routes/auth'));
-app.use('/api/meals',  require('./routes/meals'));
-app.use('/api/orders', require('./routes/orders'));
-app.use('/api/admin',  require('./routes/admin'));
+app.use('/api/auth',    require('./routes/auth'));
+app.use('/api/meals',   require('./routes/meals'));
+app.use('/api/orders',  require('./routes/orders'));
+app.use('/api/admin',   require('./routes/admin'));
+app.use('/api/chat',    require('./routes/chat'));
+app.use('/api/coupons', require('./routes/coupons'));
 
 mongoose.connect(process.env.MONGO_URI)
   .then(() => {
