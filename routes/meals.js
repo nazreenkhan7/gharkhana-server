@@ -5,7 +5,7 @@ const auth   = require('../middleware/authMiddleware');
 router.get('/', async (req, res) => {
   try {
     const { search, type, lat, lng, radius } = req.query;
-    let query = { available: true };
+   let query = {};
     if (type && type !== 'all') query.type = type;
     const meals = await Meal.find(query).populate('seller', 'name location phone rating coordinates');
     let results = meals;
